@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      # Local development only: MySQL is not published outside the containers.
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: biblio
+    volumes:
+      - ./database/biblio.sql:/docker-entrypoint-initdb.d/biblio.sql:ro
+      - db-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:8080:8080" # the web app, which shares this network
+  app:
+    build: .
+    network_mode: "service:db" # lets the app reach MySQL at localhost:3306
+    depends_on:
+      - db
+volumes:
+  db-data:
