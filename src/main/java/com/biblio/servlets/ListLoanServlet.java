@@ -12,33 +12,33 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.LivreDao;
-import com.biblio.dao.PretDao;
-import com.biblio.model.Livre;
-import com.biblio.model.PretAdherent;
+import com.biblio.dao.BookDao;
+import com.biblio.dao.LoanDao;
+import com.biblio.model.Book;
+import com.biblio.model.MemberLoan;
 
 /**
- * Servlet implementation class ListPretServlet
+ * Servlet implementation class ListLoanServlet
  */
-@WebServlet("/listpret")
-public class ListPretServlet extends HttpServlet {
+@WebServlet("/listloan")
+public class ListLoanServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
     
-	private PretDao pretDao;
-	private LivreDao livreDao;
+	private LoanDao loanDao;
+	private BookDao bookDao;
 	
    /**
     * @see HttpServlet#HttpServlet()
     */
 	
 	public void init() {
-		pretDao = new PretDao();
-		livreDao = new LivreDao();
+		loanDao = new LoanDao();
+		bookDao = new BookDao();
 	}
     /**
      * @see HttpServlet#HttpServlet()
      */
-    public ListPretServlet() {
+    public ListLoanServlet() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -51,9 +51,9 @@ public class ListPretServlet extends HttpServlet {
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
  
 		
-		List<PretAdherent> listPret = pretDao.selectAllPret();
-		request.setAttribute("listPret", listPret); 
-		RequestDispatcher biblio = request.getRequestDispatcher("/list_pret.jsp");
+		List<MemberLoan> listLoan = loanDao.selectAllLoans();
+		request.setAttribute("listLoan", listLoan); 
+		RequestDispatcher biblio = request.getRequestDispatcher("/list_loan.jsp");
 		biblio.forward(request, response); 
 	}
 
@@ -62,18 +62,18 @@ public class ListPretServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		int idPret =Integer.parseInt(request.getParameter("idPret")); 
-		int idLivre =Integer.parseInt(request.getParameter("idLivre")); 
-		int quantite =Integer.parseInt(request.getParameter("quantite")); 
+		int loanId =Integer.parseInt(request.getParameter("loanId")); 
+		int bookId =Integer.parseInt(request.getParameter("bookId")); 
+		int quantity =Integer.parseInt(request.getParameter("quantity")); 
 			try {
-				pretDao.updateStatutPret(idPret);
-				livreDao.updateQuantite(quantite+1,idLivre);
+				loanDao.updateLoanStatus(loanId);
+				bookDao.updateQuantity(quantity+1,bookId);
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		 
-			request.setAttribute("message", "Livre Retourne");
+			request.setAttribute("message", "Book returned");
 			request.setAttribute("type","success");
 		doGet(request, response);
 	}

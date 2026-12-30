@@ -11,22 +11,22 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.LivreDao;
+import com.biblio.dao.BookDao;
 //import com.biblio.dao.UserDao;
-import com.biblio.model.Livre;
+import com.biblio.model.Book;
 //import com.biblio.model.User;
 import com.biblio.model.User;
 
 /**
- * Servlet implementation class LivreServlet
+ * Servlet implementation class BookServlet
  */
-@WebServlet("/livre")
-public class LivreServlet extends HttpServlet {
+@WebServlet("/book")
+public class BookServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-private LivreDao livreDao;
+private BookDao bookDao;
 	
 	public void init() {
-		livreDao = new LivreDao();
+		bookDao = new BookDao();
 	}
     /**
      * @see HttpServlet#HttpServlet()
@@ -39,13 +39,13 @@ private LivreDao livreDao;
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
-		List<Livre> listLivre = livreDao.selectAllLivres();
-		int nbrCat = livreDao.countCategorie();
-		int nbrAuteur = livreDao.countAuteur();
-		request.setAttribute("listLivre", listLivre);
-		request.setAttribute("nbrCat",nbrCat);
-		request.setAttribute("nbrAuteur",nbrAuteur);
-		RequestDispatcher biblio = request.getRequestDispatcher("/livre.jsp");
+		List<Book> listBook = bookDao.selectAllBooks();
+		int categoryCount = bookDao.countCategories();
+		int authorCount = bookDao.countAuthors();
+		request.setAttribute("listBook", listBook);
+		request.setAttribute("categoryCount",categoryCount);
+		request.setAttribute("authorCount",authorCount);
+		RequestDispatcher biblio = request.getRequestDispatcher("/book.jsp");
 		biblio.forward(request, response); 
 	}
 
@@ -54,19 +54,19 @@ private LivreDao livreDao;
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-	       String titre = request.getParameter("titre");
-           String auteur = request.getParameter("auteur"); 
-           String date_parution = request.getParameter("date_parution"); 
-           String resume = request.getParameter("resume"); 
-           String categorie = request.getParameter("categorie"); 
-           String quantite = request.getParameter("quantite"); 
-           String etat = request.getParameter("etat"); 
+	       String title = request.getParameter("title");
+           String author = request.getParameter("author"); 
+           String publication_date = request.getParameter("publication_date"); 
+           String summary = request.getParameter("summary"); 
+           String category = request.getParameter("category"); 
+           String quantity = request.getParameter("quantity"); 
+           String book_condition = request.getParameter("book_condition"); 
 		
-		if(!titre.trim().equals("") && !auteur.trim().equals("") && !date_parution.trim().equals("") && !resume.trim().equals("") && !categorie.trim().equals("") && !quantite.trim().equals("") && !etat.trim().equals("")) { 
+		if(!title.trim().equals("") && !author.trim().equals("") && !publication_date.trim().equals("") && !summary.trim().equals("") && !category.trim().equals("") && !quantity.trim().equals("") && !book_condition.trim().equals("")) { 
 				
 				try {
-					livreDao.insertLivre(new Livre(titre, auteur, date_parution, resume, categorie, quantite, etat));
-					request.setAttribute("message", "Livre ajoute !");
+					bookDao.insertBook(new Book(title, author, publication_date, summary, category, quantity, book_condition));
+					request.setAttribute("message", "Book added!");
 					request.setAttribute("type", "success");
 					doGet(request, response);
 				} catch (SQLException e) {
@@ -75,7 +75,7 @@ private LivreDao livreDao;
 				}
 				
 		}else {
-			request.setAttribute("message", "Veuillez remplir les champs vide !");
+			request.setAttribute("message", "Please fill in the empty fields!");
 			request.setAttribute("type", "danger");
 			doGet(request, response);
 		}

@@ -14,7 +14,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import com.biblio.model.User;
-import com.biblio.rapport.GeneratePdf;
+import com.biblio.report.GeneratePdf;
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
@@ -65,18 +65,18 @@ public class AuthServlet extends HttpServlet {
 				HttpSession session = request.getSession(false);
 				session.setAttribute("username", authUser.getUsername());
 				session.setAttribute("id", authUser.getId());
-				session.setAttribute("id_adherent", authUser.getId_adherent());
-				session.setAttribute("niveau", authUser.getNiveau());
-				response.sendRedirect("/biblio/accueil");
+				session.setAttribute("member_id", authUser.getMember_id());
+				session.setAttribute("role", authUser.getRole());
+				response.sendRedirect("/biblio/home");
 			} else {
-				request.setAttribute("message", "Identifiants Incorrect");
+				request.setAttribute("message", "Incorrect username or password");
 				RequestDispatcher biblio = request.getRequestDispatcher("/");
 				biblio.forward(request, response);
 			}
 		
 		
 	}else {
-		request.setAttribute("message", "Veuillez remplir les espaces vides !");
+		request.setAttribute("message", "Please fill in the empty fields!");
 		RequestDispatcher biblio = request.getRequestDispatcher("/");
 		biblio.forward(request, response);
 	}
@@ -84,7 +84,7 @@ public class AuthServlet extends HttpServlet {
 }
 	
 	public void pdf() throws FileNotFoundException {
-	String path = "src/main/webapp/assets/rapport_pdf/biblioRapport.pdf";
+	String path = "src/main/webapp/assets/report_pdf/biblioReport.pdf";
 		
 		PdfDocument pdf = new PdfDocument (new PdfWriter (new FileOutputStream (path)));
 		Document document = new Document (pdf, PageSize.A4);

@@ -4,7 +4,7 @@
     <div class="container p-2">
         <div class="row shadow ">
             <div class="col-md-12 fw-bold  fs-3 rounded  text-light bg-dark">
-                Gestion Bibliotheque  
+                Library Management  
             </div>
         </div>
         <div class="row row-cols-1 row-cols-sm-2 pt-3  row-cols-lg-4  mb-3">
@@ -13,9 +13,9 @@
             <div class="card shadow">
               <div class="card-body text-dark">
                 <div class="row">
-                  <div class="col-sm-12"><h5>Adherent</h5></div>
+                  <div class="col-sm-12"><h5>Members</h5></div>
                   <div class="col-sm-12 d-flex justify-content-between text-center">
-                    <h5><c:out value="${nbrAdherent }" /></h5><i class="bi bi-people"></i>
+                    <h5><c:out value="${memberCount }" /></h5><i class="bi bi-people"></i>
                   </div>
                 </div>
               </div>
@@ -27,9 +27,9 @@
             <div class="card shadow "  >
               <div class="card-body text-dark">
                 <div class="row">
-                  <div class="col-sm-12"><h5>Auteur</h5></div>
+                  <div class="col-sm-12"><h5>Authors</h5></div>
                   <div class="col-sm-12 d-flex justify-content-between text-center">
-                    <h5><c:out value="${nbrAuteur }" /></h5><i class="bi bi-person-badge-fill"></i>
+                    <h5><c:out value="${authorCount }" /></h5><i class="bi bi-person-badge-fill"></i>
                   </div>
                 </div>
               </div>
@@ -41,9 +41,9 @@
             <div class="card shadow "  >
               <div class="card-body text-dark">
                 <div class="row">
-                  <div class="col-sm-12"><h5>Livres</h5></div>
+                  <div class="col-sm-12"><h5>Books</h5></div>
                   <div class="col-sm-12 d-flex justify-content-between text-center">
-                    <h5><c:out value="${nbrLivre }"/></h5><i class="bi bi-book"></i>
+                    <h5><c:out value="${bookCount }"/></h5><i class="bi bi-book"></i>
                   </div>
                 </div>
               </div>
@@ -55,9 +55,9 @@
             <div class="card shadow "  >
               <div class="card-body text-dark">
                 <div class="row">
-                  <div class="col-sm-12"><h5>Categories Livre</h5></div>
+                  <div class="col-sm-12"><h5>Book Categories</h5></div>
                   <div class="col-sm-12 d-flex justify-content-between text-center">
-                    <h5><c:out value="${nbrCat }"/></h5><i class="bi bi-people"></i>
+                    <h5><c:out value="${categoryCount }"/></h5><i class="bi bi-people"></i>
                   </div>
                 </div>
               </div>
@@ -75,22 +75,22 @@
     	<div class="row row-cols-1 row-cols-sm-2">
     		<div class="col">
     			<div class="card">
-    				<div class="card-header bg-dark text-light">Meilleur Auteur</div>
+    				<div class="card-header bg-dark text-light">Top Authors</div>
 	    			<div class="card-body">
 	    				<table class="table">
 						  <thead>
 						    <tr> 
-						      <th scope="col">Auteur</th>
-						      <th scope="col">Nbr Livre</th>
-						      <th scope="col">Nbr Livre Preter</th>
+						      <th scope="col">Author</th>
+						      <th scope="col">Number of Books</th>
+						      <th scope="col">Books Loaned</th>
 						    </tr>
 						  </thead>
 						  <tbody class="table-group-divider">
 						     <c:forEach  var="li" items="${li}"> 
                       <tr> 
-                          <td><c:out value="${li.auteur }"></c:out></td>
-                          <td><c:out value="${li.nbrLivre }"></c:out></td>
-                          <td><c:out value="${li.nbrLivrePreter }"></c:out></td>  
+                          <td><c:out value="${li.author }"></c:out></td>
+                          <td><c:out value="${li.bookCount }"></c:out></td>
+                          <td><c:out value="${li.loanedBookCount }"></c:out></td>  
                       </tr>
                       </c:forEach>
 						    
@@ -101,22 +101,22 @@
     		</div>
     		<div class="col">
     			<div class="card">
-    				<div class="card-header bg-dark text-light">Meilleur Livre</div>
+    				<div class="card-header bg-dark text-light">Top Books</div>
 	    			<div class="card-body">
 	    				<table class="table">
 						  <thead>
 						    <tr> 
-						      <th scope="col">Livre</th>
-						      <th scope="col">Auteur</th>
-						      <th scope="col">Date Parution</th>
+						      <th scope="col">Book</th>
+						      <th scope="col">Author</th>
+						      <th scope="col">Publication Date</th>
 						    </tr>
 						  </thead>
 						  <tbody class="table-group-divider">
-						    <c:forEach  var="livre" items="${listLivre}"> 
+						    <c:forEach  var="book" items="${listBook}"> 
                       <tr> 
-                          <td><c:out value="${livre.titre }"></c:out></td>
-                          <td><c:out value="${livre.auteur }"></c:out></td>
-                          <td><c:out value="${livre.date_parution }"></c:out></td>  
+                          <td><c:out value="${book.title }"></c:out></td>
+                          <td><c:out value="${book.author }"></c:out></td>
+                          <td><c:out value="${book.publication_date }"></c:out></td>  
                       </tr>
                       </c:forEach> 
 						  </tbody>
@@ -126,20 +126,20 @@
     		</div>
     		<div class="col">
     			<div class="card">
-    				<div class="card-header bg-dark text-light">Nbr Livre Par Categorie</div>
+    				<div class="card-header bg-dark text-light">Books per Category</div>
 	    			<div class="card-body">
 	    				<table class="table">
 						  <thead>
 						    <tr> 
-						      <th scope="col">Categorie</th>
-						      <th scope="col">Nbr Livre</th> 
+						      <th scope="col">Category</th>
+						      <th scope="col">Number of Books</th> 
 						    </tr>
 						  </thead>
 						  <tbody class="table-group-divider">
 						     <c:forEach  var="lbc" items="${lbc}"> 
                       <tr>  
-                          <td><c:out value="${lbc.categorie }"></c:out></td>
-                          <td><c:out value="${lbc.nbrLivre }"></c:out></td>  
+                          <td><c:out value="${lbc.category }"></c:out></td>
+                          <td><c:out value="${lbc.bookCount }"></c:out></td>  
                       </tr>
                       </c:forEach>
 						    

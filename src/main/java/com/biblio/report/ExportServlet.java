@@ -1,4 +1,4 @@
-package com.biblio.rapport;
+package com.biblio.report;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -38,26 +38,26 @@ public class ExportServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		  String rapport = request.getParameter("rapport"); 
+		  String report = request.getParameter("report"); 
 		  GeneratePdf gen = new GeneratePdf();
-		  switch(rapport) {
+		  switch(report) {
 			 
-			 case "listLivre":
-				 gen.rapportLivre(response);
+			 case "listBook":
+				 gen.bookReport(response);
 				 break;
 			 
-			 case "listAdherent":
-				 gen.rapportAdherent(response);
+			 case "listMember":
+				 gen.memberReport(response);
 				 break;
 				 
-			 case "listPret":
-				 gen.rapportPret(response);
+			 case "listLoan":
+				 gen.loanReport(response);
 				 break;
 			 case "listReservation":
-				 gen.rapportReservation(response);
+				 gen.reservationReport(response);
 				 break;
 			default:
-				response.sendRedirect("/biblio/accueil"); 
+				response.sendRedirect("/biblio/home"); 
 				 
 		  }
 	 

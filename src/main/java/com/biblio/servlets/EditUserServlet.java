@@ -40,7 +40,7 @@ public class EditUserServlet extends HttpServlet {
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
 		if(request.getParameter("id") == null) {
-			response.sendRedirect("/gestionBiblioUneph/user");
+			response.sendRedirect("/biblio/user");
 		}else {
 			int id = Integer.parseInt(request.getParameter("id"));
 			User userData = (User) UserDao.selectUser(id);
@@ -68,7 +68,7 @@ public class EditUserServlet extends HttpServlet {
 				if(password.equals(cpassword) ) {
 					try {
 						UserDao.updatePasswordUser(new User(idp,password));
-						request.setAttribute("message", "Mot de passe Modifie");
+						request.setAttribute("message", "Password updated");
 						request.setAttribute("type","success");
 						doGet(request, response);
 					} catch (SQLException e) {
@@ -77,13 +77,13 @@ public class EditUserServlet extends HttpServlet {
 					}
 				}
 				else {
-					request.setAttribute("message", "Mot de passe non identique");
+					request.setAttribute("message", "Passwords do not match");
 					request.setAttribute("type","danger");
 					doGet(request, response);
 					
 				}
 			}else {
-				request.setAttribute("message", "Veuillez remplire les champs vides");
+				request.setAttribute("message", "Please fill in the empty fields");
 				request.setAttribute("type","danger");
 				doGet(request, response);
 			}
@@ -93,10 +93,10 @@ public class EditUserServlet extends HttpServlet {
 		case "changeInfo":
 			int id = Integer.parseInt(request.getParameter("id"));
 			String username = request.getParameter("username");
-			String niveau = request.getParameter("niveau");
+			String role = request.getParameter("role");
 			try {
-				UserDao.updateUser(new User(id,username,niveau));
-				request.setAttribute("message", "Infos Connection Modifies");
+				UserDao.updateUser(new User(id,username,role));
+				request.setAttribute("message", "Login info updated");
 				request.setAttribute("type","success");
 				doGet(request, response);
 			} catch (SQLException e) {

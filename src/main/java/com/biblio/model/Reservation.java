@@ -3,24 +3,24 @@ package com.biblio.model;
 public class Reservation {
 	
 	private int id;
-	private int idLivre;
-	private int idAdherent;
-	private boolean statut;
+	private int bookId;
+	private int memberId;
+	private boolean status;
 	
 	
-	public Reservation(  int idLivre, int idAdherent) {
+	public Reservation(  int bookId, int memberId) {
 		super(); 
-		this.idLivre = idLivre;
-		this.idAdherent = idAdherent; 
+		this.bookId = bookId;
+		this.memberId = memberId; 
 	}
 	
 	
-	public Reservation(int id, int idLivre, int idAdherent, boolean statut) {
+	public Reservation(int id, int bookId, int memberId, boolean status) {
 		super();
 		this.id = id;
-		this.idLivre = idLivre;
-		this.idAdherent = idAdherent;
-		this.statut = statut;
+		this.bookId = bookId;
+		this.memberId = memberId;
+		this.status = status;
 	}
 
 
@@ -34,33 +34,33 @@ public class Reservation {
 	}
 
 
-	public int getIdLivre() {
-		return idLivre;
+	public int getBookId() {
+		return bookId;
 	}
 
 
-	public void setIdLivre(int idLivre) {
-		this.idLivre = idLivre;
+	public void setBookId(int bookId) {
+		this.bookId = bookId;
 	}
 
 
-	public int getIdAdherent() {
-		return idAdherent;
+	public int getMemberId() {
+		return memberId;
 	}
 
 
-	public void setIdAdherent(int idAdherent) {
-		this.idAdherent = idAdherent;
+	public void setMemberId(int memberId) {
+		this.memberId = memberId;
 	}
 
 
-	public boolean isStatut() {
-		return statut;
+	public boolean isStatus() {
+		return status;
 	}
 
 
-	public void setStatut(boolean statut) {
-		this.statut = statut;
+	public void setStatus(boolean status) {
+		this.status = status;
 	}
 	
 	

@@ -2,10 +2,10 @@
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1
--- Généré le : ven. 22 juil. 2022 à 16:52
--- Version du serveur : 10.4.24-MariaDB
--- Version de PHP : 7.4.29
+-- Host: 127.0.0.1
+-- Generation Time: Jul 22, 2022 at 04:52 PM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 7.4.29
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,106 +18,106 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `biblio`
+-- Database: `biblio`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `adherent`
+-- Table structure for table `members`
 --
 
-CREATE TABLE `adherent` (
+CREATE TABLE `members` (
   `id` int(11) NOT NULL,
-  `nom` varchar(100) NOT NULL,
-  `prenom` varchar(100) NOT NULL,
-  `cin_nif` varchar(30) NOT NULL,
-  `sexe` varchar(20) NOT NULL,
-  `date_naissance` varchar(20) NOT NULL,
-  `adresse` varchar(200) NOT NULL,
-  `telephone` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `national_id` varchar(30) NOT NULL,
+  `gender` varchar(20) NOT NULL,
+  `birth_date` varchar(20) NOT NULL,
+  `address` varchar(200) NOT NULL,
+  `phone` varchar(100) NOT NULL,
   `email` varchar(30) NOT NULL,
   `profession` varchar(30) NOT NULL,
-  `statut` varchar(20) NOT NULL
+  `status` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `adherent`
+-- Dumping data for table `members`
 --
 
-INSERT INTO `adherent` (`id`, `nom`, `prenom`, `cin_nif`, `sexe`, `date_naissance`, `adresse`, `telephone`, `email`, `profession`, `statut`) VALUES
-(4, 'Tibertson', 'Steeve', '3009-0092344', 'masculin', '2022-05-12', 'Bon Repos', '1234', 'steeve@gmail.com', 'informaticien', 'Etudiant'),
-(5, 'Jean Pierre', 'Louis Peterson', '930-0999-99', 'masculin', '1998-07-15', 'Delmas 33', '48423991', 'jeanpierrepeterson01@gmail.com', 'informatique', 'Etudiant'),
-(6, 'Jean Pierre', 'Louis Wendy', '3009-0092344', 'masculin', '2000-12-23', 'Bon Repos', '44776830', 'wendy@gmail.com', 'informaticien', 'Etudiant');
+INSERT INTO `members` (`id`, `last_name`, `first_name`, `national_id`, `gender`, `birth_date`, `address`, `phone`, `email`, `profession`, `status`) VALUES
+(4, 'Tibertson', 'Steeve', '3009-0092344', 'male', '2022-05-12', 'Bon Repos', '1234', 'steeve@gmail.com', 'IT specialist', 'Student'),
+(5, 'Jean Pierre', 'Louis Peterson', '930-0999-99', 'male', '1998-07-15', 'Delmas 33', '48423991', 'jeanpierrepeterson01@gmail.com', 'IT', 'Student'),
+(6, 'Jean Pierre', 'Louis Wendy', '3009-0092344', 'male', '2000-12-23', 'Bon Repos', '44776830', 'wendy@gmail.com', 'IT specialist', 'Student');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `livre`
+-- Table structure for table `books`
 --
 
-CREATE TABLE `livre` (
+CREATE TABLE `books` (
   `id` int(11) NOT NULL,
-  `titre` varchar(30) NOT NULL,
-  `auteur` varchar(200) NOT NULL,
-  `date_parution` varchar(30) NOT NULL,
-  `resume` text NOT NULL,
-  `categorie` varchar(20) NOT NULL,
-  `quantite` int(11) NOT NULL,
-  `etat` varchar(10) NOT NULL
+  `title` varchar(30) NOT NULL,
+  `author` varchar(200) NOT NULL,
+  `publication_date` varchar(30) NOT NULL,
+  `summary` text NOT NULL,
+  `category` varchar(20) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `book_condition` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `livre`
+-- Dumping data for table `books`
 --
 
-INSERT INTO `livre` (`id`, `titre`, `auteur`, `date_parution`, `resume`, `categorie`, `quantite`, `etat`) VALUES
-(1, 'Gouverneurs de la rosee', 'Jacques Roumain', '1944-05-10', 'Si Je savais', 'Roman ', 89, 'Neuf'),
-(2, 'Masters of the dew', 'Jacques Roumain', '2022-07-13', 'iughigiugih', 'Roman ', 10, 'Neuf'),
-(3, 'Choucoune', 'Oswald Durant', '2022-07-13', 'oihohi', 'Poeme ', 18, 'Neuf'),
-(4, 'Cric? Crac!', 'Georges Sylvain', '2022-07-28', 'dfrgrgtrhth', 'Poeme', 0, 'Neuf');
+INSERT INTO `books` (`id`, `title`, `author`, `publication_date`, `summary`, `category`, `quantity`, `book_condition`) VALUES
+(1, 'Gouverneurs de la rosee', 'Jacques Roumain', '1944-05-10', 'If I knew', 'Novel', 89, 'New'),
+(2, 'Masters of the dew', 'Jacques Roumain', '2022-07-13', 'iughigiugih', 'Novel', 10, 'New'),
+(3, 'Choucoune', 'Oswald Durant', '2022-07-13', 'oihohi', 'Poem', 18, 'New'),
+(4, 'Cric? Crac!', 'Georges Sylvain', '2022-07-28', 'dfrgrgtrhth', 'Poem', 0, 'New');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `reservation`
+-- Table structure for table `reservations`
 --
 
-CREATE TABLE `reservation` (
+CREATE TABLE `reservations` (
   `id` int(11) NOT NULL,
-  `id_livre` int(11) NOT NULL,
-  `id_adherent` int(11) NOT NULL,
-  `statut` tinyint(1) NOT NULL DEFAULT 1
+  `book_id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `reservation`
+-- Dumping data for table `reservations`
 --
 
-INSERT INTO `reservation` (`id`, `id_livre`, `id_adherent`, `statut`) VALUES
+INSERT INTO `reservations` (`id`, `book_id`, `member_id`, `status`) VALUES
 (1, 2, 5, 1),
 (2, 4, 6, 1);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `transaction_livre`
+-- Table structure for table `loans`
 --
 
-CREATE TABLE `transaction_livre` (
+CREATE TABLE `loans` (
   `id` int(11) NOT NULL,
-  `id_livre` int(11) NOT NULL,
-  `id_adherent` int(11) NOT NULL,
-  `date_pret` date NOT NULL,
-  `date_retour` date NOT NULL,
-  `statut_pret` int(1) NOT NULL DEFAULT 1
+  `book_id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `loan_date` date NOT NULL,
+  `return_date` date NOT NULL,
+  `loan_status` int(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `transaction_livre`
+-- Dumping data for table `loans`
 --
 
-INSERT INTO `transaction_livre` (`id`, `id_livre`, `id_adherent`, `date_pret`, `date_retour`, `statut_pret`) VALUES
+INSERT INTO `loans` (`id`, `book_id`, `member_id`, `loan_date`, `return_date`, `loan_status`) VALUES
 (10, 3, 5, '2022-07-03', '2022-07-15', 1),
 (11, 1, 6, '2022-07-14', '2022-07-21', 0),
 (12, 3, 4, '2022-07-14', '2022-07-22', 1);
@@ -125,87 +125,87 @@ INSERT INTO `transaction_livre` (`id`, `id_livre`, `id_adherent`, `date_pret`, `
 -- --------------------------------------------------------
 
 --
--- Structure de la table `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(30) NOT NULL,
   `password` text NOT NULL,
-  `niveau` varchar(10) NOT NULL
+  `role` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Déchargement des données de la table `users`
+-- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `niveau`) VALUES
+INSERT INTO `users` (`id`, `username`, `password`, `role`) VALUES
 (1, 'admin', 'admin', 'admin');
 
 --
--- Index pour les tables déchargées
+-- Indexes for dumped tables
 --
 
 --
--- Index pour la table `adherent`
+-- Indexes for table `members`
 --
-ALTER TABLE `adherent`
+ALTER TABLE `members`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `livre`
+-- Indexes for table `books`
 --
-ALTER TABLE `livre`
+ALTER TABLE `books`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `reservation`
+-- Indexes for table `reservations`
 --
-ALTER TABLE `reservation`
+ALTER TABLE `reservations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `transaction_livre`
+-- Indexes for table `loans`
 --
-ALTER TABLE `transaction_livre`
+ALTER TABLE `loans`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT pour les tables déchargées
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT pour la table `adherent`
+-- AUTO_INCREMENT for table `members`
 --
-ALTER TABLE `adherent`
+ALTER TABLE `members`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT pour la table `livre`
+-- AUTO_INCREMENT for table `books`
 --
-ALTER TABLE `livre`
+ALTER TABLE `books`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT pour la table `reservation`
+-- AUTO_INCREMENT for table `reservations`
 --
-ALTER TABLE `reservation`
+ALTER TABLE `reservations`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT pour la table `transaction_livre`
+-- AUTO_INCREMENT for table `loans`
 --
-ALTER TABLE `transaction_livre`
+ALTER TABLE `loans`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT pour la table `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;

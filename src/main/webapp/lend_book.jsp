@@ -4,7 +4,7 @@
     <div class="container p-2">
         <div class="row  ">
            <div class="col-md-12 fw-bold d-flex justify-content-between  rounded  text-light bg-dark">
-               <h3>Pret / Reservation</h3> 
+               <h3>Loans / Reservations</h3> 
            </div>
            
            <div class="col-sm-12 pt-2">
@@ -28,41 +28,41 @@
             <div class="card">
             <div class="card-header d-flex justify-content-between">
             	
-				<h3>Liste des Livres</h3>
+				<h3>Book List</h3>
 				
             </div>
               <div class="card-body"> 
                 <table id="example" class="table table-striped table-bordered nowrap" style="width:100%">
                   <thead>
                       <tr> 
-                          <th>Titre</th>
-                          <th>Auteur</th>
-                          <th>Date Parution</th>
-                          <th>Categorie</th>
-                          <th>Quantite</th>
-                          <th>Etat</th>
+                          <th>Title</th>
+                          <th>Author</th>
+                          <th>Publication Date</th>
+                          <th>Category</th>
+                          <th>Quantity</th>
+                          <th>Condition</th>
                           <th>Option</th> 
                       </tr>
                   </thead> 
                   <tbody>
-                   	  <c:forEach  var="livre" items="${listLivre}"> 
+                   	  <c:forEach  var="book" items="${listBook}"> 
                       <tr> 
-                          <td><c:out value="${livre.titre }"></c:out></td>
-                          <td><c:out value="${livre.auteur }"></c:out></td>
-                          <td><c:out value="${livre.date_parution }"></c:out></td>
-                          <td><c:out value="${livre.categorie }"></c:out></td>
-                          <td><c:out value="${livre.quantite }"></c:out></td>
-                          <td><c:out value="${livre.etat }"></c:out></td>
+                          <td><c:out value="${book.title }"></c:out></td>
+                          <td><c:out value="${book.author }"></c:out></td>
+                          <td><c:out value="${book.publication_date }"></c:out></td>
+                          <td><c:out value="${book.category }"></c:out></td>
+                          <td><c:out value="${book.quantity }"></c:out></td>
+                          <td><c:out value="${book.book_condition }"></c:out></td>
                           <td>
                           <c:choose>
-							  <c:when test="${livre.quantite >= 10}">
-							     <a href="pret?id=${livre.id}" class="btn btn-sm btn-primary">Preter</a>
+							  <c:when test="${book.quantity >= 10}">
+							     <a href="loan?id=${book.id}" class="btn btn-sm btn-primary">Lend</a>
 							  </c:when>
-							  <c:when test="${livre.quantite > 0 && livre.quantite < 10}">
-							    <span class="badge bg-warning">Consulter sur place</span>
+							  <c:when test="${book.quantity > 0 && book.quantity < 10}">
+							    <span class="badge bg-warning">On-site use only</span>
 							  </c:when>
-							  <c:when test="${livre.quantite < 1 }">
-							    <a href="reserver?id=${livre.id}" class="btn btn-sm btn-success">Reserver</a>
+							  <c:when test="${book.quantity < 1 }">
+							    <a href="reserve?id=${book.id}" class="btn btn-sm btn-success">Reserve</a>
 							  </c:when>
 						  </c:choose>
 	                         

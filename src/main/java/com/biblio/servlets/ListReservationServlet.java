@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.biblio.dao.ReservationDao;
-import com.biblio.model.PretAdherent;
+import com.biblio.model.MemberLoan;
 
 /**
  * Servlet implementation class ListReservation
@@ -38,9 +38,9 @@ public class ListReservationServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
-		List<PretAdherent> listRes = resDao.selectAllRes();
+		List<MemberLoan> listRes = resDao.selectAllRes();
 		request.setAttribute("listRes", listRes); 
-		RequestDispatcher biblio = request.getRequestDispatcher("/listReservation.jsp");
+		RequestDispatcher biblio = request.getRequestDispatcher("/list_reservation.jsp");
 		biblio.forward(request, response); 
 	}
 

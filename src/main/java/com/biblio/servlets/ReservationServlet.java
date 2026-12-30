@@ -11,28 +11,28 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.AdherentDao;
-import com.biblio.dao.LivreDao;
-import com.biblio.dao.PretDao;
+import com.biblio.dao.MemberDao;
+import com.biblio.dao.BookDao;
+import com.biblio.dao.LoanDao;
 import com.biblio.dao.ReservationDao;
-import com.biblio.model.Livre;
-import com.biblio.model.Pret;
+import com.biblio.model.Book;
+import com.biblio.model.Loan;
 import com.biblio.model.Reservation;
 
 /**
  * Servlet implementation class ReservationServlet
  */
-@WebServlet("/reserver")
+@WebServlet("/reserve")
 public class ReservationServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private LivreDao livreDao;
-	private AdherentDao adherentDao;
-	private PretDao pretDao;
+	private BookDao bookDao;
+	private MemberDao memberDao;
+	private LoanDao loanDao;
 	private ReservationDao resDao;
 	public void init() {
-		livreDao = new LivreDao();
-		adherentDao = new AdherentDao();
-		pretDao = new PretDao();
+		bookDao = new BookDao();
+		memberDao = new MemberDao();
+		loanDao = new LoanDao();
 		resDao = new ReservationDao();
 	}
     /**
@@ -50,11 +50,11 @@ public class ReservationServlet extends HttpServlet {
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
 		if(request.getParameter("id") == null) {
-			response.sendRedirect("/gestionBiblioUneph/preterlivre");
+			response.sendRedirect("/biblio/lendbook");
 		}else {
 			int id = Integer.parseInt(request.getParameter("id"));
-			Livre livreData = (Livre) livreDao.selectLivre(id);
-			request.setAttribute("livreData", livreData);
+			Book bookData = (Book) bookDao.selectBook(id);
+			request.setAttribute("bookData", bookData);
 			RequestDispatcher dispatcher = request.getRequestDispatcher("reservation.jsp");
 			dispatcher.forward(request, response);
 		}
@@ -65,27 +65,27 @@ public class ReservationServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		int id = Integer.parseInt(request.getParameter("idLivre"));
-		String nom = request.getParameter("nom"); 
-		String prenom = request.getParameter("prenom");
-		String telephone = request.getParameter("telephone");  
+		int id = Integer.parseInt(request.getParameter("bookId"));
+		String last_name = request.getParameter("last_name"); 
+		String first_name = request.getParameter("first_name");
+		String phone = request.getParameter("phone");  
 		
-		if(!nom.trim().equals("") || !prenom.trim().equals("") || !telephone.trim().equals("")) {
-			int id_adherent = adherentDao.selectIdAdherent(nom, prenom, telephone);
-			if(id_adherent > 0) {
+		if(!last_name.trim().equals("") || !first_name.trim().equals("") || !phone.trim().equals("")) {
+			int member_id = memberDao.selectMemberId(last_name, first_name, phone);
+			if(member_id > 0) {
 				
 				try {
-					resDao.newReservation(new Reservation(id,id_adherent));
+					resDao.newReservation(new Reservation(id,member_id));
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				request.setAttribute("message", "Reservation Effectue!");
+				request.setAttribute("message", "Reservation recorded!");
 				request.setAttribute("type","success");
 				
 			 
 			}else {
-				request.setAttribute("message", "Cet adherent n'existe pas!");
+				request.setAttribute("message", "This member does not exist!");
 				request.setAttribute("type","warning");
 			}
 			
@@ -93,7 +93,7 @@ public class ReservationServlet extends HttpServlet {
 					
 				 
 		}else {
-			request.setAttribute("message", "Champ(s) vide");
+			request.setAttribute("message", "Empty field(s)");
 			request.setAttribute("type","danger");
 			
 		}

@@ -14,20 +14,20 @@
 				<main class="form-signin">
 				  <form method="post" action="/biblio/auth">
 				    <img class="mb-4" src="assets/img/logo-UNEPH.png" alt="" width="100" height="100">
-				    <h1 class="h3 mb-3 fw-normal">UNEPH | Gestion Bibliotheque</h1>
+				    <h1 class="h3 mb-3 fw-normal">UNEPH | Library Management</h1>
 					<c:if test="${not empty message}">
 					   <div class="alert bg-danger"><c:out value="${message }" /></div>
 					</c:if>
 				    <div class="form-floating">
 				      <input type="text" name="username" class="form-control" id="floatingInput" placeholder="name@example.com">
-				      <label for="floatingInput">Nom Utilisateur</label>
+				      <label for="floatingInput">Username</label>
 				    </div>
 				    <div class="form-floating">
 				      <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password">
-				      <label for="floatingPassword">Mot De Passe</label>
+				      <label for="floatingPassword">Password</label>
 				    </div>
 				 
-				    <button class="w-100 btn btn-lg btn-primary" type="submit">Connection</button>
+				    <button class="w-100 btn btn-lg btn-primary" type="submit">Log In</button>
 				    <p class="mt-5 mb-3 text-muted">2022</p>
 				  </form>
 				</main>

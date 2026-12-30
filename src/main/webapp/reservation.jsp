@@ -19,44 +19,44 @@
    			<div class="row">
    				<div class="col-sm-6">
    					<div class="card">
-		   		<div class="card-header">Informations du Livre</div>
+		   		<div class="card-header">Book Information</div>
 		   		   <div class="card-body"> 
 						      <div class="modal-body">
 						      		<input type="hidden">
 							           <div class="row g-3 mb-3">
 									  <div class="col">
-									  <label>Titre</label><br>
-									    <input type="text" class="form-control"  disabled value="${livreData.titre}"   >
+									  <label>Title</label><br>
+									    <input type="text" class="form-control"  disabled value="${bookData.title}"   >
 									  </div>
 									  <div class="col">
-									  <label>Auteur</label><br>
-									    <input type="text" class="form-control" disabled value="${livreData.auteur}"   >
-									  </div>
-								  </div> 
-								  <div class="row g-3 mb-3">
-									  <div class="col">
-									  <label>Categorie</label><br>
-									      <input type="text" class="form-control" disabled value="${livreData.categorie}"  >
-									  </div>
-									  <div class="col">
-									  <label>Etat</label><br>
-									    <input type="text" class="form-control" disabled value="${livreData.etat}"  >
+									  <label>Author</label><br>
+									    <input type="text" class="form-control" disabled value="${bookData.author}"   >
 									  </div>
 								  </div> 
 								  <div class="row g-3 mb-3">
 									  <div class="col">
-									  <label>Date Parution</label><br>
-									    <input type="date" class="form-control" disabled  value="${livreData.date_parution}">
+									  <label>Category</label><br>
+									      <input type="text" class="form-control" disabled value="${bookData.category}"  >
 									  </div>
 									  <div class="col">
-									  <label>Quantite</label><br>
-									    <input type="number" class="form-control" disabled value="${livreData.quantite}">
+									  <label>Condition</label><br>
+									    <input type="text" class="form-control" disabled value="${bookData.book_condition}"  >
+									  </div>
+								  </div> 
+								  <div class="row g-3 mb-3">
+									  <div class="col">
+									  <label>Publication Date</label><br>
+									    <input type="date" class="form-control" disabled  value="${bookData.publication_date}">
+									  </div>
+									  <div class="col">
+									  <label>Quantity</label><br>
+									    <input type="number" class="form-control" disabled value="${bookData.quantity}">
 									  </div>
 								  </div>
 								   <div class="row g-3 mb-3">
 									  <div class="col"> 
-									  <label>Resume</label><br>
-									    <textarea  style="height: 120px" disabled class="form-control" ><c:out value="${livreData.resume}"></c:out></textarea>
+									  <label>Summary</label><br>
+									    <textarea  style="height: 120px" disabled class="form-control" ><c:out value="${bookData.summary}"></c:out></textarea>
 									  </div> 
 								  </div>  
 						      </div> 
@@ -66,19 +66,19 @@
    				</div>
    				<div class="col-sm-6">
    					<div class="card">
-		   		<div class="card-header">Informations de l'adherent</div>
+		   		<div class="card-header">Member Information</div>
 		   		   <div class="card-body">
 		   				<form   method="POST">
 						      <div class="modal-body">
 					      		 <div class="mb-3">
-					      		 <input type="hidden" name = "idLivre" value="${livreData.id}"> 
-								    <input type="text" class="form-control" placeholder="Nom" name="nom"  >
+					      		 <input type="hidden" name = "bookId" value="${bookData.id}"> 
+								    <input type="text" class="form-control" placeholder="Last Name" name="last_name"  >
 								  </div>
 								  <div class="mb-3">
-								    <input type="text" class="form-control" placeholder="Prenom"   name="prenom">
+								    <input type="text" class="form-control" placeholder="First Name"   name="first_name">
 								  </div>
 								  <div class="mb-3">
-								    <input type="text" class="form-control" placeholder="Telephone"   name="telephone">
+								    <input type="text" class="form-control" placeholder="Phone"   name="phone">
 								  </div> 
 						      </div> 
 						      <div class="modal-footer"> 

@@ -4,10 +4,10 @@ public class User {
 
 
 	protected int id;
-	protected int id_adherent;
+	protected int member_id;
 	protected String username;
 	protected String password;
-	protected String niveau;
+	protected String role;
 	
 
 
@@ -15,33 +15,33 @@ public class User {
 	public User() {
 	}
 	
-	public User(int id, int id_adherent, String username,String niveau) {
+	public User(int id, int member_id, String username,String role) {
 		super();
 		this.id = id; 
 		this.username = username; 
-		this.niveau = niveau;
+		this.role = role;
 	}
 	
 
-	public User(int id, String username, String password,String niveau) {
+	public User(int id, String username, String password,String role) {
 		super();
 		this.id = id;
 		this.username = username;
 		this.password = password; 
-		this.niveau = niveau;
+		this.role = role;
 	}
-	public User(String username, String password,String niveau) {
+	public User(String username, String password,String role) {
 		super(); 
 		this.username = username;
 		this.password = password; 
-		this.niveau = niveau;
+		this.role = role;
 	}
 	
-	public User(int id, String username,String niveau) {
+	public User(int id, String username,String role) {
 		super();
 		this.id = id; 
 		this.username = username; 
-		this.niveau = niveau;
+		this.role = role;
 	}
 	public User(int id, String password) {
 		super();
@@ -62,13 +62,13 @@ public class User {
 
 
 
-	public int getId_adherent() {
-		return id_adherent;
+	public int getMember_id() {
+		return member_id;
 	}
 
 
-	public void setId_adherent(int id_adherent) {
-		this.id_adherent = id_adherent;
+	public void setMember_id(int member_id) {
+		this.member_id = member_id;
 	}
 
 	public String getUsername() {
@@ -92,12 +92,12 @@ public class User {
 		this.password = password;
 	}
 	
-	public String getNiveau() {
-		return niveau;
+	public String getRole() {
+		return role;
 	}
 
-	public void setNiveau(String niveau) {
-		this.niveau = niveau;
+	public void setRole(String role) {
+		this.role = role;
 	}
 
 }

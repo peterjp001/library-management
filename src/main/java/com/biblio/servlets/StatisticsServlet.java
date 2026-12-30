@@ -1,7 +1,6 @@
 package com.biblio.servlets;
 
 import java.io.IOException;
-import java.util.List;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -10,26 +9,17 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.LivreDao;
-import com.biblio.model.Livre;
-
 /**
- * Servlet implementation class preterLivre
+ * Servlet implementation class StatisticsServlet
  */
-@WebServlet("/preterlivre")
-public class PreterLivreServlet extends HttpServlet {
+@WebServlet("/statistics")
+public class StatisticsServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-	private LivreDao livreDao;
     /**
      * @see HttpServlet#HttpServlet()
      */
-	
-	public void init() {
-		livreDao = new LivreDao();
-	}
-	
-    public PreterLivreServlet() {
+    public StatisticsServlet() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -40,10 +30,8 @@ public class PreterLivreServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
-		List<Livre> listLivre = livreDao.selectAllLivres();
-		request.setAttribute("listLivre", listLivre); 
-		RequestDispatcher biblio = request.getRequestDispatcher("/pret.jsp");
-		biblio.forward(request, response); 
+		RequestDispatcher dispatcher = request.getRequestDispatcher("statistics.jsp");
+		dispatcher.forward(request, response);
 	}
 
 	/**

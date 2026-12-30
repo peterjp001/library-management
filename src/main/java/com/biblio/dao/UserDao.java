@@ -11,12 +11,12 @@ import java.util.List;
 import com.biblio.dao.dbConnection;
 
 public class UserDao {
-	private static final String INSERT_USERS_SQL = "INSERT INTO users" + "  (username, password,niveau) VALUES "
+	private static final String INSERT_USERS_SQL = "INSERT INTO users" + "  (username, password,role) VALUES "
 			+ " (?, ?,?);"; 
-	private static final String SELECT_USER_BY_ID = "select id,username,niveau from users where id =?"; 
+	private static final String SELECT_USER_BY_ID = "select id,username,role from users where id =?"; 
 	private static final String SELECT_ALL_USERS = "select * from users";
 	private static final String DELETE_USERS_SQL = "delete from users where id = ?;";
-	private static final String UPDATE_USERS_SQL = "update users set username = ?, niveau = ? where id = ?;";
+	private static final String UPDATE_USERS_SQL = "update users set username = ?, role = ? where id = ?;";
 	private static final String UPDATE_PASSWORD_USERS_SQL = "update users set password = ? where id = ?;";
 	private static final String AUTH_USER = "select * from users where username = ? and password = ?";
 	
@@ -24,7 +24,7 @@ public class UserDao {
  
 //	INSERT USER
 	
-//	insertAdherentAsUser
+//	insertMemberAsUser
 	
 	public void insertUser(User user) throws SQLException {
 		System.out.println(INSERT_USERS_SQL);
@@ -33,7 +33,7 @@ public class UserDao {
 				PreparedStatement preparedStatement = connection.prepareStatement(INSERT_USERS_SQL)) {
 			preparedStatement.setString(1, user.getUsername());
 			preparedStatement.setString(2, user.getPassword()); 
-			preparedStatement.setString(3, user.getNiveau()); 
+			preparedStatement.setString(3, user.getRole()); 
 			System.out.println(preparedStatement);
 			preparedStatement.executeUpdate();
 		} catch (SQLException e) {
@@ -57,9 +57,9 @@ public class UserDao {
 			// Step 4: Process the ResultSet object.
 			while (rs.next()) {
 				int id = rs.getInt("id"); 
-				String userPseudo = rs.getString("username"); 
-				String niveau = rs.getString("niveau"); 
-				user = new User(id, userPseudo,niveau);
+				String dbUsername = rs.getString("username"); 
+				String role = rs.getString("role"); 
+				user = new User(id, dbUsername,role);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -85,8 +85,8 @@ public class UserDao {
 			while (rs.next()) {
 				int id = rs.getInt("id");
 				String username = rs.getString("username");
-				String niveau = rs.getString("niveau"); 
-				users.add(new User(id, username, niveau));
+				String role = rs.getString("role"); 
+				users.add(new User(id, username, role));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -119,22 +119,22 @@ public class UserDao {
 
 			// Step 4: Process the ResultSet object.
 			while (rs.next()) {
-				int id_user = rs.getInt("id"); 
+				int user_id = rs.getInt("id"); 
 				String username = rs.getString("username");
-				String niveau = rs.getString("niveau");
-				user = new User(id_user ,username, niveau);
+				String role = rs.getString("role");
+				user = new User(user_id ,username, role);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();		}
 		return user;
 	}
 	
-//	public User selectUserAdherent(int id) {
+//	public User selectUserMember(int id) {
 //		User user = null;
 //		// Step 1: Establishing a Connection
 //		try (Connection connection =   dbConnection.getConnection();
 //				// Step 2:Create a statement using connection object
-//				PreparedStatement preparedStatement = connection.prepareStatement(SELECT_USER_ADHERENT_BY_ID);) {
+//				PreparedStatement preparedStatement = connection.prepareStatement(SELECT_USER_MEMBER_BY_ID);) {
 //			preparedStatement.setInt(1, id);
 //			System.out.println(preparedStatement);
 //			// Step 3: Execute the query or update query
@@ -142,10 +142,10 @@ public class UserDao {
 //
 //			// Step 4: Process the ResultSet object.
 //			while (rs.next()) {
-//				int id_user = rs.getInt("id"); 
+//				int user_id = rs.getInt("id"); 
 //				String username = rs.getString("username");
-//				String niveau = rs.getString("niveau");
-//				user = new User(id_user ,username, niveau);
+//				String role = rs.getString("role");
+//				user = new User(user_id ,username, role);
 //			}
 //		} catch (SQLException e) {
 //			e.printStackTrace();		}
@@ -157,7 +157,7 @@ public class UserDao {
 		try (Connection connection =   dbConnection.getConnection();
 				PreparedStatement statement = connection.prepareStatement(UPDATE_USERS_SQL);) {
 			statement.setString(1, user.getUsername());
-			statement.setString(2, user.getNiveau()); 
+			statement.setString(2, user.getRole()); 
 			statement.setInt(3, user.getId());
 
 			rowUpdated = statement.executeUpdate() > 0;
@@ -176,12 +176,12 @@ public class UserDao {
 		return rowUpdated;
 	}
 	
-	public int countUser() {
-		int nbrUser = 0;
+	public int countUsers() {
+		int userCount = 0;
 		// Step 1: Establishing a Connection
 		try (Connection connection =   dbConnection.getConnection();
 				// Step 2:Create a statement using connection object
-				PreparedStatement preparedStatement = connection.prepareStatement("select count(id) as nbrUser from users")) {
+				PreparedStatement preparedStatement = connection.prepareStatement("select count(id) as userCount from users")) {
 			 
 			System.out.println(preparedStatement);
 			// Step 3: Execute the query or update query
@@ -189,11 +189,11 @@ public class UserDao {
 
 			// Step 4: Process the ResultSet object.
 			while (rs.next()) {
-				nbrUser = rs.getInt("nbrUser"); 
+				userCount = rs.getInt("userCount"); 
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();		}
-		return nbrUser;
+		return userCount;
 	}
 
 

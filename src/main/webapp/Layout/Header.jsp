@@ -3,7 +3,7 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %> 
 <%@ taglib prefix = "fmt" uri = "http://java.sun.com/jsp/jstl/fmt" %> 
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <!-- Required meta tags -->
     <meta charset="UTF-8">
@@ -21,7 +21,7 @@
 
 	
 
-    <title>UNEPH | Gestion Bibliotheque</title>
+    <title>UNEPH | Library Management</title>
   </head>
   <body>
   

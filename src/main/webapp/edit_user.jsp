@@ -4,7 +4,7 @@
     <div class="container p-2">
         <div class="row   ">
            <div class="col-md-12 fw-bold d-flex justify-content-between  rounded  text-light bg-dark">
-               <h3>Utilisateur: <c:out value="${userData.username }" /> </h3>  
+               <h3>User: <c:out value="${userData.username }" /> </h3>  
            </div>
            <div class="col-sm-12 pt-2 ">
            		<c:if test="${not empty message}"> 
@@ -19,7 +19,7 @@
           <div class="col-6 ">
             <div class="card">
             <div class="card-header d-flex justify-content-between">
-				<h3>Info Connection <c:out value="${userData.username}" /></h3>
+				<h3>Login Info: <c:out value="${userData.username}" /></h3>
             </div>
               <div class="card-body"> 
                 <form method="post" action="/biblio/editUser"> 
@@ -31,17 +31,17 @@
 						</div>
 		        	</div>
 		        	<div class="col-ms-12">
-		        		<label for="" class="form-label">Niveau</label>
-					    <select class="form-select" name="niveau" id=""> 
-					        <option value="standard" ${userData.niveau == 'standard' ? 'selected' : '' }>Standard</option>
-					        <option value="admin" ${userData.niveau == 'admin' ? 'selected' : '' }>Administrateur</option> 
+		        		<label for="" class="form-label">Role</label>
+					    <select class="form-select" name="role" id=""> 
+					        <option value="standard" ${userData.role == 'standard' ? 'selected' : '' }>Standard</option>
+					        <option value="admin" ${userData.role == 'admin' ? 'selected' : '' }>Administrator</option> 
 					    </select>
 		        	</div>
 		        </div>
 		        <input type = "hidden" name="id" value="${userData.id }" />
 		        
 			      <div class="modal-footer"> 
-			        <button type="submit" class="btn btn-primary">Modifier</button>
+			        <button type="submit" class="btn btn-primary">Update</button>
 			      </div>
 		     </form>
               </div>
@@ -50,7 +50,7 @@
            <div class="col-6 ">
             <div class="card">
             <div class="card-header d-flex justify-content-between">
-				<h3>Mot de passe</h3>
+				<h3>Password</h3>
             </div>
               <div class="card-body"> 
                   <form method="post" action="/biblio/editUser"> 
@@ -59,19 +59,19 @@
 		        	 
 		        	<div class="col-sm-12">
 		        		<div class="mb-3"> 
-						  <input type="password" class="form-control" name="password" id="" aria-describedby="emailHelpId" placeholder="Nouveau Mot De Passe"> 
+						  <input type="password" class="form-control" name="password" id="" aria-describedby="emailHelpId" placeholder="New Password"> 
 						</div>
 		        	</div>
 		        	<div class="col-sm-12">
 		        		<div class="mb-3"> 
-						  <input type="password" class="form-control" name="cpassword" id="" aria-describedby="emailHelpId" placeholder="Mot De Passe confirmation"> 
+						  <input type="password" class="form-control" name="cpassword" id="" aria-describedby="emailHelpId" placeholder="Confirm Password"> 
 						</div>
 		        	</div> 
 		        </div>
 		        <input type = "hidden" name="id" value="${userData.id }" />
 		        
 			      <div class="modal-footer"> 
-			        <button type="submit" class="btn btn-primary">Modifier</button>
+			        <button type="submit" class="btn btn-primary">Update</button>
 			      </div>
 		     </form>
               </div>

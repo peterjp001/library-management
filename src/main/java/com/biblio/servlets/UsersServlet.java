@@ -41,7 +41,7 @@ public class UsersServlet extends HttpServlet {
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
 		List<User> listUser = UserDao.selectAllUsers();
 		request.setAttribute("listUser", listUser);
-		RequestDispatcher biblio = request.getRequestDispatcher("/utilisateurs.jsp");
+		RequestDispatcher biblio = request.getRequestDispatcher("/users.jsp");
 		biblio.forward(request, response); 
 	}
 
@@ -55,14 +55,14 @@ public class UsersServlet extends HttpServlet {
 		String username = request.getParameter("username");
 		String password = request.getParameter("password"); 
 		String cpassword = request.getParameter("cpassword"); 
-		String niveau = request.getParameter("niveau"); 
+		String role = request.getParameter("role"); 
 		
 		if(!username.trim().equals("") && !password.trim().equals("") && !cpassword.trim().equals("")) {
 			if(password.trim().equals(cpassword)) {
 				
 				try {
-					UserDao.insertUser(new User(username,password,niveau));
-					request.setAttribute("message", "Utilisateur ajoute !");
+					UserDao.insertUser(new User(username,password,role));
+					request.setAttribute("message", "User added!");
 					request.setAttribute("type", "success");
 					doGet(request, response);
 				} catch (SQLException e) {
@@ -71,13 +71,13 @@ public class UsersServlet extends HttpServlet {
 				}
 				
 			}else {
-				request.setAttribute("message", "Mot De Passe non identique");
+				request.setAttribute("message", "Passwords do not match");
 				request.setAttribute("type", "danger");
 				doGet(request, response);
 			}
 			
 		}else {
-			request.setAttribute("message", "Veuillez remplir les champs vide !");
+			request.setAttribute("message", "Please fill in the empty fields!");
 			request.setAttribute("type", "danger");
 			doGet(request, response);
 		}

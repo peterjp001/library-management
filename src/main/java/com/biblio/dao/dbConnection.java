@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class dbConnection {
 	
-//	private static String jdbcURL = "jdbc:mysql://localhost:3306/gestionbibliouneph?useSSL=false;useUnicode=yes&characterEncoding=UTF-8";
+//	private static String jdbcURL = "jdbc:mysql://localhost:3306/biblio?useSSL=false;useUnicode=yes&characterEncoding=UTF-8";
 	private static String jdbcUsername = "root";
 	private static String jdbcPassword = "";
 	

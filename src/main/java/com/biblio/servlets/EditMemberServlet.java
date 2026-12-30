@@ -10,20 +10,20 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.AdherentDao;
+import com.biblio.dao.MemberDao;
 import com.biblio.dao.UserDao;
-import com.biblio.model.Adherent;
+import com.biblio.model.Member;
 import com.biblio.model.User; 
 
  
-@WebServlet("/editAdherent")
-public class EditAdherentServlet extends HttpServlet {
+@WebServlet("/editMember")
+public class EditMemberServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private AdherentDao adherentDao;
+	private MemberDao memberDao;
 	private UserDao UserDao;
 	
 	public void init() {
-		 adherentDao = new AdherentDao();
+		 memberDao = new MemberDao();
 		 UserDao = new UserDao();
 	}
     
@@ -31,16 +31,16 @@ public class EditAdherentServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
 		if(request.getParameter("id") == null) {
-			response.sendRedirect("/gestionBiblioUneph/adherent");
+			response.sendRedirect("/biblio/member");
 		}
 		else {
 			int id = Integer.parseInt(request.getParameter("id"));
-			Adherent adherentData =  adherentDao.selectAdherent(id); 
-			if(adherentData == null) {
-				response.sendRedirect("/gestionBiblioUneph/adherent");
+			Member memberData =  memberDao.selectMember(id); 
+			if(memberData == null) {
+				response.sendRedirect("/biblio/member");
 			}else { 
-					request.setAttribute("adherentData", adherentData);  
-					RequestDispatcher dispatcher = request.getRequestDispatcher("edit_adherent.jsp");
+					request.setAttribute("memberData", memberData);  
+					RequestDispatcher dispatcher = request.getRequestDispatcher("edit_member.jsp");
 					dispatcher.forward(request, response);
 			}
 			
@@ -51,19 +51,19 @@ public class EditAdherentServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		int id = Integer.parseInt(request.getParameter("id"));
-		String nom = request.getParameter("nom");
-		String prenom = request.getParameter("prenom"); 
-		String cin_nif = request.getParameter("cin_nif"); 
-		String sexe = request.getParameter("sexe"); 
-		String date_naissance = request.getParameter("date_naissance");
-		String adresse = request.getParameter("adresse"); 
+		String last_name = request.getParameter("last_name");
+		String first_name = request.getParameter("first_name"); 
+		String national_id = request.getParameter("national_id"); 
+		String gender = request.getParameter("gender"); 
+		String birth_date = request.getParameter("birth_date");
+		String address = request.getParameter("address"); 
 		String email = request.getParameter("email"); 
-		String telephone = request.getParameter("telephone");  
+		String phone = request.getParameter("phone");  
 		String profession = request.getParameter("profession"); 
-		String statut = request.getParameter("statut");
+		String status = request.getParameter("status");
 		try {
-			adherentDao.updateAdherent(new Adherent(id,nom, prenom, cin_nif, sexe,date_naissance, adresse, telephone, email, profession, statut));
-			request.setAttribute("message", "Adherent Modifies");
+			memberDao.updateMember(new Member(id,last_name, first_name, national_id, gender,birth_date, address, phone, email, profession, status));
+			request.setAttribute("message", "Member updated");
 			request.setAttribute("type","success");
 			doGet(request, response);
 		} catch (SQLException e) {

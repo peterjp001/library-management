@@ -10,25 +10,25 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.biblio.dao.LivreDao;
-import com.biblio.model.Livre;
+import com.biblio.dao.BookDao;
+import com.biblio.model.Book;
 import com.biblio.model.User;
 
 /**
- * Servlet implementation class EditLivreServlet
+ * Servlet implementation class EditBookServlet
  */
-@WebServlet("/editLivre")
-public class EditLivreServlet extends HttpServlet {
+@WebServlet("/editBook")
+public class EditBookServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-private LivreDao livreDao;
+private BookDao bookDao;
 	
 	public void init() {
-		livreDao = new LivreDao();
+		bookDao = new BookDao();
 	}
     /**
      * @see HttpServlet#HttpServlet()
      */
-    public EditLivreServlet() {
+    public EditBookServlet() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -40,12 +40,12 @@ private LivreDao livreDao;
 		// TODO Auto-generated method stub
 //		response.getWriter().append("Served at: ").append(request.getContextPath());
 		if(request.getParameter("id") == null) {
-			response.sendRedirect("/gestionBiblioUneph/adherent");
+			response.sendRedirect("/biblio/member");
 		}else {
 			int id = Integer.parseInt(request.getParameter("id"));
-			Livre livreData = (Livre) livreDao.selectLivre(id);
-			request.setAttribute("livreData", livreData);
-			RequestDispatcher dispatcher = request.getRequestDispatcher("edit_livre.jsp");
+			Book bookData = (Book) bookDao.selectBook(id);
+			request.setAttribute("bookData", bookData);
+			RequestDispatcher dispatcher = request.getRequestDispatcher("edit_book.jsp");
 			dispatcher.forward(request, response);
 		}
 	}
@@ -55,16 +55,16 @@ private LivreDao livreDao;
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		int id = Integer.parseInt(request.getParameter("id"));
-		String titre = request.getParameter("titre");
-        String auteur = request.getParameter("auteur"); 
-        String date_parution = request.getParameter("date_parution"); 
-        String resume = request.getParameter("resume"); 
-        String categorie = request.getParameter("categorie"); 
-        String quantite = request.getParameter("quantite"); 
-        String etat = request.getParameter("etat"); 
+		String title = request.getParameter("title");
+        String author = request.getParameter("author"); 
+        String publication_date = request.getParameter("publication_date"); 
+        String summary = request.getParameter("summary"); 
+        String category = request.getParameter("category"); 
+        String quantity = request.getParameter("quantity"); 
+        String book_condition = request.getParameter("book_condition"); 
 		try {
-			livreDao.updateLivre( new Livre(id,titre, auteur, date_parution, resume, categorie, quantite, etat));
-			request.setAttribute("message", "Livre Modifies");
+			bookDao.updateBook( new Book(id,title, author, publication_date, summary, category, quantity, book_condition));
+			request.setAttribute("message", "Book updated");
 			request.setAttribute("type","success");
 			doGet(request, response);
 		} catch (SQLException e) {

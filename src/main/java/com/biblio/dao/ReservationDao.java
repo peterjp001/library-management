@@ -8,22 +8,22 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.biblio.model.PretAdherent;
+import com.biblio.model.MemberLoan;
 import com.biblio.model.Reservation;
  
 
 public class ReservationDao {
 	
-	private static final String INSERT_RESERVATION= "INSERT INTO reservation(id_livre, id_adherent) VALUES (?,?)";
-private static final String LIST_ALL_RESERVATION = "select adherent.id as idAdherent,livre.id as idLivre, reservation.id as idReservation , nom,prenom,telephone,adresse,email,titre,auteur,quantite,reservation.statut from adherent inner join reservation on adherent.id = reservation.id_adherent inner join livre where reservation.id_livre = livre.id AND reservation.statut = 1;";
+	private static final String INSERT_RESERVATION= "INSERT INTO reservations(book_id, member_id) VALUES (?,?)";
+private static final String LIST_ALL_RESERVATION = "select members.id as memberId,books.id as bookId, reservations.id as reservationId , last_name,first_name,phone,address,email,title,author,quantity,reservations.status from members inner join reservations on members.id = reservations.member_id inner join books where reservations.book_id = books.id AND reservations.status = 1;";
 	
 	public void newReservation(Reservation res) throws SQLException {
 		System.out.println(INSERT_RESERVATION);
 		// try-with-resource statement will auto close the connection.
 		try( Connection connection =   dbConnection.getConnection();
 				PreparedStatement preparedStatement = connection.prepareStatement(INSERT_RESERVATION)) {
-			preparedStatement.setInt(1, res.getIdLivre());
-			preparedStatement.setInt(2, res.getIdAdherent());  
+			preparedStatement.setInt(1, res.getBookId());
+			preparedStatement.setInt(2, res.getMemberId());  
 			System.out.println(preparedStatement);
 			preparedStatement.executeUpdate();
 		} catch (SQLException e) {
@@ -32,10 +32,10 @@ private static final String LIST_ALL_RESERVATION = "select adherent.id as idAdhe
 	}
 
 
-	public List<PretAdherent> selectAllRes() {
+	public List<MemberLoan> selectAllRes() {
  
 		// using try-with-resources to avoid closing resources (boiler plate code)
-		List<PretAdherent> pretAdherent = new ArrayList<>();
+		List<MemberLoan> memberLoans = new ArrayList<>();
 		// Step 1: Establishing a Connection
 		try (Connection connection =   dbConnection.getConnection();
 
@@ -47,25 +47,25 @@ private static final String LIST_ALL_RESERVATION = "select adherent.id as idAdhe
 
 			// Step 4: Process the ResultSet object.
 			while (rs.next()) {
-				int idAdherent = rs.getInt("idAdherent");
-				int idLivre = rs.getInt("idLivre");
-				int idReservation = rs.getInt("idReservation");
-				String nom = rs.getString("nom");
-				String prenom = rs.getString("prenom"); 
-				String telephone = rs.getString("telephone");
+				int memberId = rs.getInt("memberId");
+				int bookId = rs.getInt("bookId");
+				int reservationId = rs.getInt("reservationId");
+				String last_name = rs.getString("last_name");
+				String first_name = rs.getString("first_name"); 
+				String phone = rs.getString("phone");
 				String email = rs.getString("email");
-				String adresse = rs.getString("adresse"); 
-				String titre = rs.getString("titre");
-				String auteur = rs.getString("auteur"); 
-				int quantite = rs.getInt("quantite"); 
+				String address = rs.getString("address"); 
+				String title = rs.getString("title");
+				String author = rs.getString("author"); 
+				int quantity = rs.getInt("quantity"); 
 				 
-				pretAdherent.add(new PretAdherent(idAdherent,idLivre,idReservation,nom,prenom,telephone,adresse,email,titre,auteur,quantite));
+				memberLoans.add(new MemberLoan(memberId,bookId,reservationId,last_name,first_name,phone,address,email,title,author,quantity));
 			 
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} 
-		return pretAdherent;
+		return memberLoans;
 	}
  
 	

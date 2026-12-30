@@ -47,7 +47,7 @@ private UserDao UserDao;
 		int id = Integer.parseInt(request.getParameter("id"));
 		try {
 			UserDao.deleteUser(id);
-			request.setAttribute("message", "Utilisateur Supprime !");
+			request.setAttribute("message", "User deleted!");
 			request.setAttribute("type", "warning");
 //			RequestDispatcher biblio = request.getRequestDispatcher("/user");
 //			biblio.forward(request, response); 

@@ -4,7 +4,7 @@
     <div class="container p-2">
         <div class="row shadow ">
             <div class="col-md-12 fw-bold  fs-3 rounded  text-light bg-dark">
-                Statistique  
+                Statistics  
             </div>
         </div>
         <div class="row shadow">

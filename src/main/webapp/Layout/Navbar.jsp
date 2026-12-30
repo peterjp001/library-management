@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
   <% 
   
-  if(session.getAttribute("username") == null && session.getAttribute("niveau") == null ) {
+  if(session.getAttribute("username") == null && session.getAttribute("role") == null ) {
 		response.sendRedirect("/biblio/");
 	} 
   
@@ -16,26 +16,26 @@
     <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/biblio/accueil">Accueil</a>
+          <a class="nav-link active" aria-current="page" href="/biblio/home">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link " aria-current="page" href="/biblio/adherent">Adherents</a>
+          <a class="nav-link " aria-current="page" href="/biblio/member">Members</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link " aria-current="page" href="/biblio/livre">Livres</a>
+          <a class="nav-link " aria-current="page" href="/biblio/book">Books</a>
         </li> 
         <li class="nav-item dropdown">
-	        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Service Prêt / Reservation</a>
+	        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Loans / Reservations</a>
 	        <div class="dropdown-menu">
-	            <a class="dropdown-item" href="/biblio/listpret">Liste Prêt  </a>
-	            <a class="dropdown-item" href="/biblio/listreservation">Liste  Reservation</a>
-	            <a class="dropdown-item" href="/biblio/preterlivre">Faire Un Prêt / Reservation</a> 
+	            <a class="dropdown-item" href="/biblio/listloan">Loan List</a>
+	            <a class="dropdown-item" href="/biblio/listreservation">Reservation List</a>
+	            <a class="dropdown-item" href="/biblio/lendbook">New Loan / Reservation</a> 
 	        </div>
 	    </li>  
     
-        <%  if(session.getAttribute("niveau").equals("admin") ) { %>
+        <%  if(session.getAttribute("role").equals("admin") ) { %>
          <li class="nav-item">
-          <a class="nav-link " aria-current="page" href="/biblio/user">Utilisateurs</a>
+          <a class="nav-link " aria-current="page" href="/biblio/user">Users</a>
         </li> 
         <%} %>  
       </ul>
@@ -49,9 +49,9 @@
 		     </svg>
           </a>
           <ul class="dropdown-menu  dropdown-menu-end shadow" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="#">Mon Compte</a></li> 
+            <li><a class="dropdown-item" href="#">My Account</a></li> 
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="/biblio/logout/">Deconnection</a></li>
+            <li><a class="dropdown-item" href="/biblio/logout/">Log Out</a></li>
           </ul>
      </div>
   </div>
