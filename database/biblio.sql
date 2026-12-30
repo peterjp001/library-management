@@ -46,9 +46,12 @@ CREATE TABLE `members` (
 --
 
 INSERT INTO `members` (`id`, `last_name`, `first_name`, `national_id`, `gender`, `birth_date`, `address`, `phone`, `email`, `profession`, `status`) VALUES
-(4, 'Tibertson', 'Steeve', '3009-0092344', 'male', '2022-05-12', 'Bon Repos', '1234', 'steeve@gmail.com', 'IT specialist', 'Student'),
-(5, 'Jean Pierre', 'Louis Peterson', '930-0999-99', 'male', '1998-07-15', 'Delmas 33', '48423991', 'jeanpierrepeterson01@gmail.com', 'IT', 'Student'),
-(6, 'Jean Pierre', 'Louis Wendy', '3009-0092344', 'male', '2000-12-23', 'Bon Repos', '44776830', 'wendy@gmail.com', 'IT specialist', 'Student');
+(1, 'Carter', 'Emily', 'SAMPLE-0001', 'female', '2001-03-14', '12 Maple Street', '555-0101', 'emily.carter@example.com', 'Biology student', 'Student'),
+(2, 'Bennett', 'Marcus', 'SAMPLE-0002', 'male', '1999-11-02', '48 Oak Avenue', '555-0102', 'marcus.bennett@example.com', 'Law student', 'Student'),
+(3, 'Moreau', 'Claire', 'SAMPLE-0003', 'female', '1984-06-27', '7 River Road', '555-0103', 'claire.moreau@example.com', 'Lecturer', 'Staff'),
+(4, 'Okafor', 'Daniel', 'SAMPLE-0004', 'male', '2002-08-19', '91 Hill Lane', '555-0104', 'daniel.okafor@example.com', 'Computer science student', 'Student'),
+(5, 'Silva', 'Ana', 'SAMPLE-0005', 'female', '1990-01-08', '23 Garden Court', '555-0105', 'ana.silva@example.com', 'Research assistant', 'Staff'),
+(6, 'Novak', 'Peter', 'SAMPLE-0006', 'male', '1975-09-30', '5 Station Square', '555-0106', 'peter.novak@example.com', 'Accountant', 'External');
 
 -- --------------------------------------------------------
 
@@ -72,10 +75,18 @@ CREATE TABLE `books` (
 --
 
 INSERT INTO `books` (`id`, `title`, `author`, `publication_date`, `summary`, `category`, `quantity`, `book_condition`) VALUES
-(1, 'Gouverneurs de la rosee', 'Jacques Roumain', '1944-05-10', 'If I knew', 'Novel', 89, 'New'),
-(2, 'Masters of the dew', 'Jacques Roumain', '2022-07-13', 'iughigiugih', 'Novel', 10, 'New'),
-(3, 'Choucoune', 'Oswald Durant', '2022-07-13', 'oihohi', 'Poem', 18, 'New'),
-(4, 'Cric? Crac!', 'Georges Sylvain', '2022-07-28', 'dfrgrgtrhth', 'Poem', 0, 'New');
+(1, 'Pride and Prejudice', 'Jane Austen', '1813-01-28', 'Elizabeth Bennet and the proud Mr Darcy misjudge each other before learning to see past first impressions.', 'Novel', 24, 'Good'),
+(2, 'Frankenstein', 'Mary Shelley', '1818-01-01', 'A young scientist creates a living being, then abandons it, with tragic consequences for both.', 'Novel', 15, 'Good'),
+(3, 'A Christmas Carol', 'Charles Dickens', '1843-12-19', 'Three spirits show the miser Ebenezer Scrooge his past, present and possible future.', 'Novel', 12, 'New'),
+(4, 'Moby-Dick', 'Herman Melville', '1851-10-18', 'Captain Ahab leads his crew on an obsessive hunt for the white whale that maimed him.', 'Novel', 6, 'Worn'),
+(5, 'Leaves of Grass', 'Walt Whitman', '1855-07-04', 'A landmark collection of free-verse poems celebrating nature, the body and everyday life.', 'Poetry', 11, 'Good'),
+(6, 'On the Origin of Species', 'Charles Darwin', '1859-11-24', 'Darwin sets out the evidence for evolution by natural selection.', 'Science', 14, 'New'),
+(7, 'The Great Gatsby', 'F. Scott Fitzgerald', '1925-04-10', 'Nick Carraway watches his wealthy neighbour Jay Gatsby try to win back a lost love.', 'Novel', 18, 'New'),
+(8, 'The Hobbit', 'J. R. R. Tolkien', '1937-09-21', 'Bilbo Baggins leaves his quiet home to help a band of dwarves reclaim their treasure from a dragon.', 'Fantasy', 0, 'Good'),
+(9, 'Animal Farm', 'George Orwell', '1945-08-17', 'Farm animals overthrow their owner, only to see their revolution betrayed by its leaders.', 'Novel', 20, 'New'),
+(10, 'Nineteen Eighty-Four', 'George Orwell', '1949-06-08', 'Winston Smith rebels against a state that watches everyone and rewrites the truth.', 'Novel', 16, 'Good'),
+(11, 'Things Fall Apart', 'Chinua Achebe', '1958-06-17', 'The life of Okonkwo, an Igbo leader, is overturned by the arrival of colonial rule.', 'Novel', 10, 'New'),
+(12, 'Silent Spring', 'Rachel Carson', '1962-09-27', 'An account of the harm caused by pesticides that helped start the environmental movement.', 'Science', 0, 'Worn');
 
 -- --------------------------------------------------------
 
@@ -95,8 +106,8 @@ CREATE TABLE `reservations` (
 --
 
 INSERT INTO `reservations` (`id`, `book_id`, `member_id`, `status`) VALUES
-(1, 2, 5, 1),
-(2, 4, 6, 1);
+(1, 8, 4, 1),
+(2, 12, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -115,12 +126,16 @@ CREATE TABLE `loans` (
 
 --
 -- Dumping data for table `loans`
+-- Dates are relative to the import day, so the sample always shows current and overdue loans.
 --
 
 INSERT INTO `loans` (`id`, `book_id`, `member_id`, `loan_date`, `return_date`, `loan_status`) VALUES
-(10, 3, 5, '2022-07-03', '2022-07-15', 1),
-(11, 1, 6, '2022-07-14', '2022-07-21', 0),
-(12, 3, 4, '2022-07-14', '2022-07-22', 1);
+(1, 10, 1, CURDATE() - INTERVAL 40 DAY, CURDATE() - INTERVAL 28 DAY, 0),
+(2, 1, 3, CURDATE() - INTERVAL 30 DAY, CURDATE() - INTERVAL 20 DAY, 0),
+(3, 10, 2, CURDATE() - INTERVAL 17 DAY, CURDATE() - INTERVAL 3 DAY, 1),
+(4, 9, 4, CURDATE() - INTERVAL 5 DAY, CURDATE() + INTERVAL 7 DAY, 1),
+(5, 6, 5, CURDATE() - INTERVAL 2 DAY, CURDATE() + INTERVAL 12 DAY, 1),
+(6, 7, 6, CURDATE() - INTERVAL 1 DAY, CURDATE() + INTERVAL 4 DAY, 1);
 
 -- --------------------------------------------------------
 
@@ -190,7 +205,7 @@ ALTER TABLE `members`
 -- AUTO_INCREMENT for table `books`
 --
 ALTER TABLE `books`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `reservations`
@@ -202,7 +217,7 @@ ALTER TABLE `reservations`
 -- AUTO_INCREMENT for table `loans`
 --
 ALTER TABLE `loans`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `users`

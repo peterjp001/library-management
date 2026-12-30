@@ -12,7 +12,6 @@ import com.biblio.model.Member;
 import com.biblio.model.User; 
  	
 public class MemberDao {
-//	com.mysql.cj.jdbc.ClientPreparedStatement: INSERT INTO members   (last_name,	first_name,	national_id, gender, birth_date, address,	phone,	email,	profession,	status) VALUES  ('Jean Pierre','Wendy','3009-0092344','male','Etudiant','2022-05-10','Caracolie','48423991','wendy@gmail.com','Agronome');
 	private static final String INSERT_MEMBER_SQL = "INSERT INTO members   (last_name,first_name,national_id,gender,birth_date,address,phone,email,profession,status) VALUES  (?,?,?,?,?,?,?,?,?,?);";
 	private static final String SELECT_MEMBER_BY_ID = "select * from members where id = ?";
 	private static final String SELECT_ALL_MEMBERS = "select * from members";

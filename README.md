@@ -33,9 +33,11 @@ A loan must last between 2 and 15 days, and the borrower must be a registered me
 |---|---|
 | ![Book list with Lend and Reserve buttons](docs/screenshots/lending.png) | ![Searchable book table](docs/screenshots/books.png) |
 
-| PDF report | Login |
+| Current loans | PDF report |
 |---|---|
-| ![Book list exported as a PDF](docs/screenshots/report.png) | ![Login page](docs/screenshots/login.png) |
+| ![Loan list with days left and an overdue badge](docs/screenshots/loans.png) | ![Book list exported as a PDF](docs/screenshots/report.png) |
+
+![Login page](docs/screenshots/login.png)
 
 ## Run it
 
